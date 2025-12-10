@@ -1,0 +1,21 @@
+import { useEffect, useState } from 'react'
+
+type Props = {
+    initialValue: number;
+}
+
+
+export const Counter = ({initialValue = 0} : Props) => {
+    const [counter, setcounter] = useState(initialValue);
+
+    const handleClick = () => {
+        setcounter(prev => prev + 1)
+    }
+    
+    return (
+        <>
+            <h1>Counter: { counter }</h1>
+            <button onClick={ handleClick }>+1</button>
+        </>
+    )
+}
